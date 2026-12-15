@@ -28,8 +28,8 @@ a{color:inherit}img,svg{display:block}img{height:auto}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
 .in{width:min(1200px,100% - 2*var(--m));margin-inline:auto}
 /* renkli bölümler: kenara değmeyen paneller */
-.hero,.type,.motion,.night{margin:var(--m);border-radius:40px;overflow:hidden}
-.hero .in,.type .in,.motion .in,.night .in{width:min(1200px,100% - 2*clamp(20px,4vw,56px))}
+.hero,.type,.motion,.night{width:min(1200px,100% - 2*var(--m));margin:var(--m) auto;border-radius:40px;overflow:hidden}
+.hero .in,.type .in,.motion .in,.night .in{width:calc(100% - 2*clamp(20px,4vw,52px))}
 .motion+.night{margin-top:0}
 section{padding-block:112px;position:relative}
 section.tight{padding-top:0}
