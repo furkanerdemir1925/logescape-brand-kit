@@ -8,17 +8,17 @@
 <meta name="description" content="Alarmı susturmak için oyun oynatan uygulamanın logosu, renkleri, karakterleri ve parçaları.">
 <meta property="og:title" content="LogEscape marka kiti">
 <meta property="og:description" content="Sabahın artık bir görev. Alarmı sayfada sen sustur.">
-<meta property="og:image" content="https://furkanerdemir1925.github.io/logescape-brand-kit/img/icon.png">
-<meta property="og:url" content="https://furkanerdemir1925.github.io/logescape-brand-kit/">
 <meta name="theme-color" content="#FC7C0A">
 <link rel="icon" href="img/icon.png">
+<meta property="og:image" content="https://furkanerdemir1925.github.io/logescape-brand-kit/img/icon.png">
+<meta property="og:url" content="https://furkanerdemir1925.github.io/logescape-brand-kit/">
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(font/poppins-400Regular.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(font/poppins-500Medium.woff2) format("woff2")}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(font/poppins-600SemiBold.woff2) format("woff2")}
 :root{color-scheme:light;
 --ink:#16151C;--soft:#2A2933;--night:#1A191F;--cream:#FAFAFA;--white:#fff;--lava:#FF8A14;--deep:#FF6B00;--field:#FC7C0A;--mango:#FFB020;--sun:#FFCC33;--lilac:#7B6CFF;--lilac-soft:#DDD8FF;--mint:#3DDC97;--sky:#3BA7FF;--rose:#FF6B93;--line:#E6E6E6;--peach:#FFE0B8;--sleep:#473686;--stone:#F1EEEA;
---card:0 8px 18px rgb(155 155 184/.12);--lift:0 10px 16px rgb(155 155 184/.18);--quiet:#5C5A68}
+--m:clamp(14px,3vw,48px);--card:0 8px 18px rgb(155 155 184/.12);--lift:0 10px 16px rgb(155 155 184/.18);--quiet:#5C5A68}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -26,7 +26,11 @@ h1,h2,h3,p,ul,figure,pre{margin:0;padding:0}ul{list-style:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 a{color:inherit}img,svg{display:block}img{height:auto}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
-.in{width:min(1200px,100% - 48px);margin-inline:auto}
+.in{width:min(1200px,100% - 2*var(--m));margin-inline:auto}
+/* renkli bölümler: kenara değmeyen paneller */
+.hero,.type,.motion,.night{margin:var(--m);border-radius:40px;overflow:hidden}
+.hero .in,.type .in,.motion .in,.night .in{width:min(1200px,100% - 2*clamp(20px,4vw,56px))}
+.motion+.night{margin-top:0}
 section{padding-block:112px;position:relative}
 section.tight{padding-top:0}
 h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
@@ -104,20 +108,20 @@ h1{font-size:clamp(44px,7.1vw,92px);line-height:1;font-weight:600;letter-spacing
 .rule{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px}.rule p{color:var(--quiet);font-size:15px;margin-top:4px}
 
 /* oyunlar */
-.modes{display:grid;grid-template-columns:repeat(5,1fr)}
-.modes li{color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.modes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.modes li{border-radius:32px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column}
 .modes .art{width:100%;aspect-ratio:1;transition:transform .5s cubic-bezier(.3,1.5,.6,1)}
 .modes li:hover .art{transform:translateY(-8px) scale(1.04)}
 .modes div{padding:0 24px 28px;margin-top:-8px;position:relative}
 .modes h3{font-size:20px}.modes p{font-size:14px;line-height:1.45;margin-top:4px;opacity:.86}
 
 /* karakterler */
-.duel{display:grid;grid-template-columns:1fr 1fr;padding:0}
-.side{padding:96px max(24px,calc((100vw - 1200px)/2)) 72px;display:flex;flex-direction:column}
-.side.l{background:var(--sun);padding-right:48px}.side.r{background:var(--sleep);color:#fff;padding-left:48px}
+.duel{padding-top:0}.duel .in{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.side{border-radius:40px;overflow:hidden;padding:64px clamp(20px,4vw,52px) 48px;display:flex;flex-direction:column}
+.side.l{background:var(--sun);}.side.r{background:var(--sleep);color:#fff}
 .side .lead{color:inherit;max-width:40ch}
 .who{height:476px;margin:20px 0 28px;width:100%;display:grid;place-items:end center;position:relative}
-.who>svg{height:340px;width:auto;overflow:visible}.side.r .who>svg{height:390px}
+.who>svg{max-width:100%;height:340px;width:auto;overflow:visible}.side.r .who>svg{height:390px}
 .moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:auto}
 .moods button{border-radius:22px;padding:14px 6px 12px;font-size:14px;font-weight:600;background:rgb(255 255 255/.34);transition:background .15s}
 .side.r .moods button:not([aria-pressed=true]){background:rgb(255 255 255/.1)}
@@ -196,6 +200,7 @@ h1{font-size:clamp(44px,7.1vw,92px);line-height:1;font-weight:600;letter-spacing
 .night .head{text-align:center;position:relative}.night .lead{color:#E2DEF8;margin-inline:auto}
 .trio{display:grid;grid-template-columns:repeat(3,320px);justify-content:center;gap:44px}
 .trio .phone{box-shadow:0 30px 60px -20px rgb(20 8 60/.7)}
+.dots{display:none;justify-content:center;gap:8px;margin-top:20px}.dots button{min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;background:rgb(255 255 255/.12)}.dots [aria-pressed=true]{background:#fff;color:var(--ink)}
 .trio figcaption{text-align:center;margin-top:18px;font-weight:500}
 .hc{height:258px;border-radius:32px;background:#FC7E0B;color:#fff;margin-top:22px;position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between;flex:none}
 .hc img{position:absolute;right:-34px;top:50px;width:232px}
@@ -233,14 +238,13 @@ h1{font-size:clamp(44px,7.1vw,92px);line-height:1;font-weight:600;letter-spacing
 .code{overflow:hidden;background:var(--ink);color:#E9E7F2;border-radius:32px;position:relative}
 .code pre{padding:32px;font:14px/1.75 ui-monospace,Menlo,monospace;overflow-x:auto;columns:2 380px;column-gap:48px}
 .code button{position:absolute;right:20px;top:20px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--lava);color:var(--ink);font-weight:600;font-size:15px;z-index:2}
-footer{background:var(--field);color:var(--ink);padding:64px 0}
-footer .in{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}footer .logo{font-size:clamp(40px,6vw,72px);color:#fff}
-footer p{font-size:15px;font-weight:500;max-width:40ch}
 .toast{position:fixed;left:50%;bottom:28px;translate:-50% 90px;background:var(--ink);color:#fff;border-radius:999px;padding:13px 22px;font-weight:600;font-size:15px;transition:translate .35s cubic-bezier(.3,1.4,.6,1);z-index:9;pointer-events:none;white-space:nowrap}.toast.on{translate:-50% 0}
 
-@media(max-width:1100px){.trio{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:320px;justify-content:start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 24px;gap:24px}.trio>*{scroll-snap-align:center}.mv3,.hap{grid-template-columns:1fr 1fr}.hap{gap:32px 16px}.pairs{grid-template-columns:repeat(5,1fr)}.bento>*,.bento .w5,.bento .w6,.bento .w7{grid-column:span 6}.bento .full{grid-column:1/-1}.out{grid-template-columns:1fr 1fr}.out .stk{grid-column:1/-1}.modes{grid-template-columns:repeat(3,1fr)}.modes li:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.modes li:last-child .art{width:33.3%}.modes li:last-child div{margin:0;padding-block:0}}
-@media(max-width:860px){section{padding-block:80px}.head{margin-bottom:32px}.hgrid{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.say{padding-top:20px}.scene{position:static;width:min(440px,100%);margin:8px auto -8px}.stage{padding:0 0 64px}.logos{grid-template-columns:1fr 1fr;grid-template-rows:300px 140px 140px}.mark{grid-column:1/-1;grid-row:auto}.logos .logo{font-size:24px}.rule,.three,.duel{grid-template-columns:minmax(0,1fr)}.rule{gap:20px}.side,.side.l,.side.r{padding:72px 24px 48px}.who{height:400px}.who>svg{height:270px}.side.r .who>svg{height:310px}.sw{flex-direction:column;height:auto}.sw button{flex-direction:row;align-items:center;justify-content:space-between;flex:none;min-height:calc(34px + var(--f)*16px);padding:12px 20px}.scale li{grid-template-columns:minmax(0,1fr);gap:4px}.scale span:last-child{text-align:left}.bento>*,.bento .w5,.bento .w6,.bento .w7{grid-column:1/-1}}
-@media(max-width:600px){.logos .logo{font-size:19px}nav .logo{font-size:22px}.small{padding:0 14px;font-size:14px}.bed{margin-bottom:0}.side.r .moods svg{height:62px}.moods button{padding-inline:2px}.in{width:calc(100% - 40px)}.modes{grid-template-columns:1fr 1fr}.modes li:last-child{grid-column:auto}.modes li:last-child{flex-direction:column;align-items:stretch}.modes li:last-child .art{width:100%}.modes li:last-child div{margin-top:-8px;padding-block:0 24px}.modes div{padding:0 16px 24px}.modes h3{font-size:17px}.out{grid-template-columns:minmax(0,1fr)}.mv3 button{padding:16px}.mv3 .pic{height:130px}.track{width:124px}.hap li{padding:0}.pick{grid-template-columns:1fr 1fr}.icons{grid-template-columns:repeat(6,1fr);font-size:28px}.moods button{font-size:13px}.box{padding:22px}.pairs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1240px){.trio{zoom:.85}}
+@media(max-width:1100px){.trio{zoom:.68}.mv3,.hap{grid-template-columns:1fr 1fr}.hap{gap:32px 16px}.pairs{grid-template-columns:repeat(5,1fr)}.bento>*,.bento .w5,.bento .w6,.bento .w7{grid-column:span 6}.bento .full{grid-column:1/-1}.out{grid-template-columns:1fr 1fr}.out .stk{grid-column:1/-1}.modes{grid-template-columns:repeat(3,1fr)}.modes li:last-child{grid-column:1/-1;flex-direction:row;align-items:center}.modes li:last-child .art{width:33.3%}.modes li:last-child div{margin:0;padding-block:0}}
+@media(max-width:860px){.trio{zoom:1;display:flex;gap:48px;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.trio::-webkit-scrollbar{display:none}.trio>*{flex:0 0 100%;scroll-snap-align:center}.trio .phone{box-shadow:none}.dots{display:flex}section{padding-block:80px}.head{margin-bottom:32px}.hgrid{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.say{padding-top:20px}.scene{position:static;width:min(440px,100%);margin:8px auto -8px}.stage{padding:0 0 64px}.logos{grid-template-columns:1fr 1fr;grid-template-rows:300px 140px 140px}.mark{grid-column:1/-1;grid-row:auto}.logos .logo{font-size:24px}.rule,.three,.duel .in{grid-template-columns:minmax(0,1fr)}.rule{gap:20px}.side{padding:48px 20px 24px}.who{height:400px}.who>svg{height:270px}.side.r .who>svg{height:310px}.sw{flex-direction:column;height:auto}.sw button{flex-direction:row;align-items:center;justify-content:space-between;flex:none;min-height:calc(34px + var(--f)*16px);padding:12px 20px}.scale li{grid-template-columns:minmax(0,1fr);gap:4px}.scale span:last-child{text-align:left}.bento>*,.bento .w5,.bento .w6,.bento .w7{grid-column:1/-1}}
+@media(max-width:600px){:root{--m:16px}.hero,.type,.motion,.night,.side{border-radius:32px}.modes{gap:10px}.modes li{border-radius:24px}.logos .logo{font-size:19px}nav .logo{font-size:22px}.small{padding:0 14px;font-size:14px}.bed{margin-bottom:0}.moods svg,.side.r .moods svg{height:50px}.moods{gap:6px}.moods button{padding-inline:2px}.modes{grid-template-columns:1fr 1fr}.modes li:last-child{grid-column:auto}.modes li:last-child{flex-direction:column;align-items:stretch}.modes li:last-child .art{width:100%}.modes li:last-child div{margin-top:-8px;padding-block:0 24px}.modes div{padding:0 16px 24px}.modes h3{font-size:17px}.out{grid-template-columns:minmax(0,1fr)}.mv3 button{padding:16px}.mv3 .pic{height:130px}.track{width:124px}.hap li{padding:0}.pick{grid-template-columns:1fr 1fr}.icons{grid-template-columns:repeat(6,1fr);font-size:28px}.moods button{font-size:13px}.box{padding:22px}.pairs{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:400px){nav .logo{font-size:19px}.small{padding:0 12px;font-size:13px}.phone{width:288px;border-radius:50px}.scr{zoom:.6871}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -272,10 +276,10 @@ footer p{font-size:15px;font-weight:500;max-width:40ch}
 <div style="background:var(--sun);color:var(--ink);--cut:var(--sun)"><span class="logo"><svg aria-hidden="true"><use href="#saat"/></svg>LogEscape</span></div></div>
 <div class="rule"><div><h3>Boşluk</h3><p>Çevresinde en az bir zil genişliği kadar boş alan kalır.</p></div><div><h3>En küçük boy</h3><p>Yazıyla birlikte 20 px, tek başına 16 px yükseklik.</p></div><div><h3>Saat hep dörtte</h3><p>İbreler dönmez, gölge ve degrade eklenmez.</p></div></div></div></section>
 
-<section style="padding-bottom:0"><div class="in head"><h2>On oyun, on zemin</h2><p class="lead">Her oyunun kendi zemini var. Maskot hep turuncu kalır, oyunu çevresindeki nesne anlatır.</p></div><ul class="modes" id="modes"></ul></section>
+<section><div class="in"><div class="head"><h2>On oyun, on zemin</h2><p class="lead">Her oyunun kendi zemini var. Maskot hep turuncu kalır, oyunu çevresindeki nesne anlatır.</p></div><ul class="modes" id="modes"></ul></div></section>
 
-<section class="duel"><div class="side l"><h2>Lavi kaldırır</h2><p class="lead">Lav topu. Tanıtım videolarında kahraman o. Kalın çizgi, iri göz, pembe yanak.</p><div class="who" id="lavi"></div><div class="moods" id="lm"></div></div>
-<div class="side r"><h2>Ertele yatırır</h2><p class="lead">Ertele tuşunun kendisi. Tatlı dilli ve sinsi. Üstüne bas, çatlasın.</p><button class="who" id="ertele" aria-label="Ertele’ye bas"></button><div class="moods" id="em"></div></div></section>
+<section class="duel"><div class="in"><div class="side l"><h2>Lavi kaldırır</h2><p class="lead">Lav topu. Tanıtım videolarında kahraman o. Kalın çizgi, iri göz, pembe yanak.</p><div class="who" id="lavi"></div><div class="moods" id="lm"></div></div>
+<div class="side r"><h2>Ertele yatırır</h2><p class="lead">Ertele tuşunun kendisi. Tatlı dilli ve sinsi. Üstüne bas, çatlasın.</p><button class="who" id="ertele" aria-label="Ertele’ye bas"></button><div class="moods" id="em"></div></div></div></section>
 
 <section><div class="in"><div class="head"><h2>Beyaz zemin, sabah turuncusu</h2><p class="lead">Alanlar yaklaşık kullanım oranını gösterir. Turuncu sıradaki alarmı ve açık olan şeyi işaretler, ana buton mürekkep rengi. Kodu kopyalamak için renge bas.</p></div>
 <div class="sw" id="sw"></div><p class="sub"><b>Oyun renkleri.</b> İkon canlı tonda, arkası aynı rengin açığında. Basınca canlı ton kopyalanır.</p><div class="pairs" id="pairs" style="margin-top:20px"></div></div></section>
@@ -310,10 +314,10 @@ footer p{font-size:15px;font-weight:500;max-width:40ch}
 <ul class="hap" id="hap"></ul></div></section>
 
 <section class="night"><img class="bed" src="img/bed.webp" width="1536" height="1024" alt="Maskot gece yataktan fırlayıp çalan saate koşuyor"><div class="in head"><h2>Gece kur, sabah kaç</h2><p class="lead">Kurarken ekran gece olur. Sabah açtığında seni beyaz zemin ve tek turuncu kart karşılar.</p></div>
-<div class="trio" tabindex="0" aria-label="Uygulama ekranları">
+<div class="in"><div class="trio" tabindex="0" aria-label="Uygulama ekranları">
 <figure><div class="phone"><div class="scr"><div class="bar"><span>22:30</span><i></i></div><div class="eb" style="margin-top:16px">YENİ GÖREV</div><div class="big">Kaçışı ayarla.</div><div class="sky"><div><span>05</span><span>28</span></div><div><span>06</span><span>29</span></div><div><span>07</span><span>30</span></div><div><span>08</span><span>31</span></div><div><span>09</span><span>32</span></div><svg class="ic" data-i="Moon"></svg></div><div class="st">Tekrar</div><div class="days" data-fake></div><div class="st">Kaçış modu</div><div class="pick" style="grid-template-columns:repeat(3,126px)" data-pick></div><span class="btn" style="position:absolute;left:24px;bottom:28px;width:342px">Görevi kaydet<svg class="ic" data-i="ArrowUpRight"></svg></span></div></div><figcaption>Alarm kurma</figcaption></figure>
 <figure><div class="phone"><div class="scr"><div class="bar"><span>06:58</span><i></i></div><div class="eb" style="margin-top:16px">SALI · 15 ARA</div><div class="big">Günaydın.</div><div class="hc"><img src="img/scene.webp" alt=""><span class="pl">SIRADAKİ GÖREV</span><div><div class="t">07:30</div><small>Bugün · 32dk içinde</small></div><div style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600"><svg class="ic" data-i="Fire" style="font-size:20px"></svg>Volkan Modu</div></div><div class="al" style="margin:16px 0 0"><span class="sq"><svg class="ic" data-i="Fire"></svg></span><div><span class="eb">GÜNCEL SERİ</span><strong style="font-size:20px;font-weight:600">7 gün</strong></div></div><div class="st">Alarmların<span class="pl" style="color:#C24E00;letter-spacing:0"><svg class="ic" data-i="Plus"></svg>Ekle</span></div><div class="al"><span class="sq"><svg class="ic" data-i="Alarm"></svg></span><div><strong>07:30</strong><small>Pt Sa Ça Pe Cu · Volkan</small></div><span class="tg" aria-checked="true"></span></div><div class="al"><span class="sq"><svg class="ic" data-i="Alarm"></svg></span><div><strong>09:30</strong><small>Ct Pz · Renkler</small></div><span class="tg" aria-checked="true"></span></div><div class="tab"><i></i><span><svg class="ic" data-i="House"></svg></span><span><svg class="ic" data-i="GameController"></svg></span><span><svg class="ic" data-i="Lightning"></svg></span></div></div></div><figcaption>Ana sayfa</figcaption></figure>
-<figure><div class="phone"><div class="scr"><div class="bar"><span>07:32</span><i></i></div><div class="eb" style="margin-top:16px">UYANMA RAPORU</div><div class="big" style="font-size:40px;letter-spacing:-1.8px;line-height:46px">Ritmin.</div><div class="sc"><div><span class="eb">UYANMA SKORU</span><span class="n">86</span><small>Son 7 günün 6 gününde kaçtın.</small><u></u></div><div style="background:var(--sun)"><svg class="ic" data-i="Fire"></svg><span class="n">7</span><span class="eb">GÜNLÜK SERİ</span></div><div style="background:var(--lilac);color:#fff"><svg class="ic" data-i="Timer"></svg><span class="n">21s</span><span class="eb">ORT. KAÇIŞ</span></div></div><div class="st">Uyanma tutarlılığı</div><div class="ch"><strong>07:03</strong><small>Ortalama uyanma saati</small><div id="bars"></div></div><div class="tab"><i style="left:188px"></i><span><svg class="ic" data-i="House"></svg></span><span><svg class="ic" data-i="GameController"></svg></span><span><svg class="ic" data-i="Lightning"></svg></span></div></div></div><figcaption>Uyanma raporu</figcaption></figure></div></section>
+<figure><div class="phone"><div class="scr"><div class="bar"><span>07:32</span><i></i></div><div class="eb" style="margin-top:16px">UYANMA RAPORU</div><div class="big" style="font-size:40px;letter-spacing:-1.8px;line-height:46px">Ritmin.</div><div class="sc"><div><span class="eb">UYANMA SKORU</span><span class="n">86</span><small>Son 7 günün 6 gününde kaçtın.</small><u></u></div><div style="background:var(--sun)"><svg class="ic" data-i="Fire"></svg><span class="n">7</span><span class="eb">GÜNLÜK SERİ</span></div><div style="background:var(--lilac);color:#fff"><svg class="ic" data-i="Timer"></svg><span class="n">21s</span><span class="eb">ORT. KAÇIŞ</span></div></div><div class="st">Uyanma tutarlılığı</div><div class="ch"><strong>07:03</strong><small>Ortalama uyanma saati</small><div id="bars"></div></div><div class="tab"><i style="left:188px"></i><span><svg class="ic" data-i="House"></svg></span><span><svg class="ic" data-i="GameController"></svg></span><span><svg class="ic" data-i="Lightning"></svg></span></div></div></div><figcaption>Uyanma raporu</figcaption></figure></div><div class="dots" id="dots"><button aria-pressed="true">Kurma</button><button aria-pressed="false">Ana sayfa</button><button aria-pressed="false">Rapor</button></div></div></section>
 
 <section><div class="in"><div class="head"><h2>Telefonun dışında</h2><p class="lead">Afişte tek oyun, tek cümle. Bildirimde tek iş. Çıkartmada yalnız maskot.</p></div><div class="out">
 <div class="poster"><p>Önce köstebek, sonra kahve.</p><img src="img/mole.webp" alt="Maskot elinde çekiçle köstebeğin başında"><span class="logo" style="--cut:#195745"><svg aria-hidden="true"><use href="#saat"/></svg>LogEscape</span></div>
@@ -364,7 +368,6 @@ footer p{font-size:15px;font-weight:500;max-width:40ch}
   --font: 'Poppins', system-ui, sans-serif;
 }</pre></div></div></section>
 
-<footer><div class="in"><span class="logo" style="--cut:var(--field)"><svg aria-hidden="true"><use href="#saat"/></svg>LogEscape</span><p>Ekranlardaki saatler ve skorlar örnektir. Uygulama App Store’da, ilk alarm ücretsiz.</p></div></footer>
 <div class="toast" id="toast" role="status"></div>
 
 <script>{
@@ -459,6 +462,10 @@ $('[data-pick]').innerHTML=[0,1,2].map(n=>card(M[n],n==0,1)).join('');
 $('#icons').innerHTML=['Alarm','Fire','House','GameController','Lightning','SquaresFour','HandTap','Cards','PuzzlePiece','Balloon','GridFour','MathOperations','Moon','Timer','Lock','Sparkle','PencilSimple','Trash'].map(ic).join('');
 $('#bars').innerHTML=['C','P','P','S','Ç','P','C'].map((d,i)=>`<span><i style="--h:${[78,62,84,74,76,66,0][i]}%"></i>${d}</span>`).join('');
 $('#mark').onclick=()=>{const s=$('#mark svg');s.classList.remove('go');void s.getBoundingClientRect();s.classList.add('go')};
+
+const tr=$('.trio'),dt=$$('#dots button'),fg=$$('.trio figure'),pickDot=k=>dt.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+dt.forEach((b,i)=>b.onclick=()=>{pickDot(i);tr.scrollTo({left:fg[i].offsetLeft-fg[0].offsetLeft,behavior:calm?'auto':'smooth'})});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&pickDot(fg.indexOf(e.target))),{root:tr,threshold:.6});fg.forEach(f=>io.observe(f));
 
 /* büyük saat: ziyaretçinin saati */
 const clock=()=>{const d=new Date();$('#giant').textContent=[d.getHours(),d.getMinutes()].map(n=>String(n).padStart(2,'0')).join(':');fit()};const fit=()=>{const g=$('#giant');g.style.fontSize='200px';g.style.fontSize=Math.floor(200*g.parentNode.clientWidth/g.offsetWidth*.985)+'px'};clock();setInterval(clock,5000);addEventListener('resize',fit);document.fonts.ready.then(fit);
